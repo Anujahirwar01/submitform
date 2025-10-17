@@ -16,11 +16,6 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name: n.value })
             })
-            .then(r => r.json())
-            .then(d => {
-                m.textContent = d.message;
-                n.value = '';
-            });
         }
     </script>
 </body>
