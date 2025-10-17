@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form</title>
+</head>
+<body>
+    <h1>Form</h1>
+    <input type="text" id="n">
+    <button onclick="send()">Submit</button>
+    <p id="m"></p>
+
+    <script>
+        function send() {
+            fetch('/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: n.value })
+            })
+            .then(r => r.json())
+            .then(d => {
+                m.textContent = d.message;
+                n.value = '';
+            });
+        }
+    </script>
+</body>
+</html>
